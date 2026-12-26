@@ -1,8 +1,0 @@
-Oxford AI toolkit
-
-1. Right-click the ZIP and choose Extract All.
-2. Open the extracted folder.
-3. Open index.html to start the toolkit.
-
-Keep the files and folders together. The Assessment designer is available
-from the Home page and in the assessment-designer folder.
