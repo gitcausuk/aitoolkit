@@ -1,0 +1,194 @@
+/* Content conventions from the supplied SBS website guide. */
+strong,b{font-weight:inherit}
+p strong,p b,li strong,li b{font-weight:inherit!important}
+.faculty-eyebrow,.kicker{text-transform:none!important;letter-spacing:normal!important}
+.no-script{max-width:48rem;margin:3rem auto;padding:1.5rem;font-family:Roboto,Arial,sans-serif}
+.no-script h1{font-family:'Noto Serif',Georgia,serif}
+#formatContext{display:block;margin-top:.6rem;font-weight:400;line-height:1.6}
+#formatContext a{text-decoration:underline;display:inline-block;min-height:24px}
+
+/* Keep editorial labels distinct without bold body emphasis. */
+nav[aria-label="Breadcrumb"] a{display:inline-block;min-height:24px;padding-block:4px}
+
+nav[aria-label="Breadcrumb"] a{min-width:44px!important;min-height:32px!important;display:inline-flex!important;align-items:center;padding:4px!important}
+
+/* Visible and generous keyboard/touch targets, without changing the navigation. */
+.home-task:focus-visible{outline:3px solid #002147!important;outline-offset:4px}
+.faculty-primary,.faculty-secondary{min-height:44px;display:inline-flex;align-items:center}
+
+footer a,.home-tasks a:not(.home-task){display:inline-block;min-height:24px;padding-block:3px}
+
+/* The menu stays at the top of the window. Keep anything the keyboard reaches, or a
+   link jumps to, clear of it. */
+html{scroll-padding-top:64px}
+
+/* "Also useful" links on Home: tall enough to tap. */
+.home-also{gap:2px 16px;align-items:center;padding-top:.7rem}
+.home-quiet{display:inline-flex;align-items:center;min-height:32px;padding:4px 0}
+
+.qc-filter::placeholder{color:#61615F;opacity:1}
+footer p.footer-note{margin:6px 0 0;max-width:none;color:rgba(255,255,255,0.8);font-size:12px;line-height:1.68}
+.toolkit-information footer p.footer-note{flex:1 1 100%;margin:0;font-size:13px;line-height:1.6}
+
+/* ---- Shared header, menu and home introduction --------------------------------
+   The same header is used on every page. Oxford brand rules applied here:
+   exact Oxford blue (#002147), Noto Serif and Roboto, and a logo at least 65px
+   wide with clear space of 30% of its height on every side. The toolkit's name
+   is plain text outside that space, with no dividing line, because the
+   University has its own separator graphic. To change the logo everywhere,
+   replace assets/oxford-logo-on-blue.png with another square file. */
+body { --page-width: 900px; --page-gutter: 28px; --logo-size: 104px; --logo-space: 32px; }
+body.toolkit-designer { --page-width: 1160px; --page-gutter: 24px; }
+
+.site-header { background: #002147; color: #FFFFFF; border: 0; box-shadow: none; }
+.site-header .header-inner {
+  box-sizing: border-box; max-width: var(--page-width); margin: 0 auto; padding: var(--logo-space) var(--page-gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--logo-space);
+}
+.brand { display: flex; align-items: center; gap: var(--logo-space); min-width: 0; color: #FFFFFF; text-decoration: none; }
+.brand:hover { color: #FFFFFF; text-decoration: none; }
+.brand:hover .brand-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+.brand-logo { display: block; flex: none; width: var(--logo-size); height: auto; }
+.brand-copy { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.brand-title { font-family: 'Noto Serif', Georgia, serif; font-size: 36px; font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; }
+.brand-tagline { font-family: 'Roboto', Arial, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.4; color: #B9D6F2; }
+
+.toolkit-navigation { position: sticky; top: 0; z-index: 110; background: #002147; border: 0; border-top: 1px solid rgba(185,214,242,0.3); border-bottom: 1px solid rgba(185,214,242,0.3); }
+.toolkit-navigation-inner {
+  box-sizing: border-box; max-width: var(--page-width); margin: 0 auto; padding: 0 calc(var(--page-gutter) - 12px);
+  display: flex; align-items: stretch; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.toolkit-navigation-inner::-webkit-scrollbar { display: none; }
+.toolkit-navigation :is(a, button) {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 46px; padding: 3px 12px 0;
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: rgba(255,255,255,0.88);
+  font-family: 'Roboto', Arial, sans-serif; font-size: 14px; font-weight: 500; line-height: 1.3; letter-spacing: 0.005em;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.toolkit-navigation :is(a, button):hover { color: #FFFFFF; background: rgba(255,255,255,0.08); }
+.toolkit-navigation [aria-current="page"] { color: #FFFFFF; border-bottom-color: #B9D6F2; }
+.brand:focus-visible { outline: 3px solid #FFFFFF !important; outline-offset: 6px !important; border-radius: 2px; }
+.toolkit-navigation :is(a, button):focus-visible { outline: 3px solid #FFFFFF !important; outline-offset: -4px !important; }
+.nav-label-short { display: none; }
+
+/* What this site is, on every page, directly under the menu. */
+.status-strip { background: #002147; border-bottom: 0; }
+.status-inner { box-sizing: border-box; max-width: var(--page-width); margin: 0 auto; padding: 9px var(--page-gutter) 10px; color: #B9D6F2; font-family: 'Roboto', Arial, sans-serif; font-size: 13.5px; line-height: 1.5; }
+
+.home-hero { background: #002147; color: #FFFFFF; }
+.home-hero-inner { box-sizing: border-box; max-width: var(--page-width); margin: 0 auto; padding: 46px var(--page-gutter) 50px; }
+.home-hero h1 { margin: 0; max-width: 760px; font-family: 'Noto Serif', Georgia, serif; font-size: clamp(30px, 3.7vw, 38px); font-weight: 500; line-height: 1.2; letter-spacing: -0.017em; color: #FFFFFF; text-wrap: balance; }
+.home-hero-lead { margin: 18px 0 0; max-width: 60ch; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.88); text-wrap: pretty; }
+.home-about { background: #F1EEE9; border-bottom: 1px solid #D9D8D6; }
+.home-about-inner { box-sizing: border-box; max-width: var(--page-width); margin: 0 auto; padding: 17px var(--page-gutter) 18px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 28px; }
+.home-about h2 { margin: 0; font-family: 'Roboto', Arial, sans-serif; font-size: 14px; font-weight: 600; line-height: 1.65; color: #002147; }
+.home-about p { margin: 0; max-width: 78ch; font-size: 14px; line-height: 1.65; color: #211D1C; text-wrap: pretty; }
+.toolkit-main #main-content .home-tasks > .home-tasks-note.home-tasks-note { margin: 0 0 1.1rem; max-width: none !important; }
+
+.toolkit-information main h3 { margin: 1.5rem 0 0.45rem; color: #002147; font-family: 'Noto Serif', Georgia, serif; font-size: 18px; font-weight: 600; line-height: 1.4; }
+/* Information pages: headings line up with the logo and menu. */
+.toolkit-information main { max-width: var(--page-width); padding-left: var(--page-gutter); padding-right: var(--page-gutter); }
+
+/* Narrower windows: a smaller logo, so its clear space still fits the page edge. */
+@media (max-width: 963px) { body:not(.toolkit-designer) { --logo-size: 80px; --logo-space: 24px; } body:not(.toolkit-designer) .brand-title { font-size: 31px; } }
+@media (max-width: 1223px) { body.toolkit-designer { --logo-size: 80px; --logo-space: 24px; } .toolkit-designer .brand-title { font-size: 31px; } }
+@media (max-width: 600px) {
+  body, body.toolkit-designer { --page-gutter: 24px; }
+  .brand-copy { gap: 4px; }
+  .brand-title, .toolkit-designer .brand-title, body:not(.toolkit-designer) .brand-title { font-size: 25px; }
+  .toolkit-designer .brand-title { font-size: 22px; }
+  .brand-tagline { font-size: 14px; }
+  .toolkit-navigation-inner { padding: 0 calc(var(--page-gutter) - 9px); gap: 0; }
+  .toolkit-navigation :is(a, button) { padding-left: 9px; padding-right: 9px; font-size: 13.5px; }
+  .nav-label-full, .nav-search-text { display: none; }
+  .nav-label-short { display: inline; }
+  .home-hero-inner { padding-top: 32px; padding-bottom: 36px; }
+  .home-hero h1 { font-size: 27px; line-height: 1.28; }
+  .home-hero-lead { margin-top: 14px; font-size: 16px; }
+  .home-about-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 359px) {
+  :root { --footer-pad: 2rem 1rem 1.75rem; }
+  .page-body { padding-left: 1rem !important; padding-right: 1rem !important; }
+  .brand-title, .toolkit-designer .brand-title, body:not(.toolkit-designer) .brand-title { font-size: 21px; }
+  .toolkit-navigation :is(a, button) { padding-left: 7px; padding-right: 7px; font-size: 12.5px; }
+}
+@media print {
+  html { scroll-padding-top: 0; }
+  .site-header, .home-hero, .status-strip { background: none; }
+  .brand, .brand-tagline, .home-hero h1, .home-hero-lead { color: #002147; }
+  .status-inner { color: #211D1C; }
+  .toolkit-navigation, .skip-link { display: none !important; }
+  :focus, :focus-visible { outline: none !important; box-shadow: none !important; }
+}
+
+/* Home page tasks and the featured assessment tool */
+.home-tasks-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:0.55rem; }
+.toolkit-main #main-content .home-tasks-header h2 { margin:0!important; }
+.home-quick-check { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:8px 14px; border:1px solid #002147; border-radius:6px; background:#fff; color:#002147; font:600 14px/1.3 Roboto,Arial,sans-serif; text-decoration:none; cursor:pointer; }
+.home-quick-check:hover { background:#f1eee9; }
+.home-tasks a.home-designer-feature:not(.home-task) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:18px; min-height:0; margin:0 0 1rem; padding:16px 18px; background:#fff; border:1px solid #d9d8d6; border-left:4px solid #15616d; border-radius:8px; text-decoration:none; color:#002147; }
+.home-designer-feature:hover { border-color:#002147; }
+.home-designer-feature:focus-visible,.home-quick-check:focus-visible { outline:3px solid #002147!important; outline-offset:3px!important; }
+.home-designer-label { font-size:12px; color:#002147; font-weight:700; }
+.home-designer-copy h3 { margin:3px 0 5px; font:600 21px/1.25 "Noto Serif",Georgia,serif; color:#002147; }
+.home-designer-copy p { margin:0; font-size:15px; line-height:1.6; color:#61615f; }
+.home-designer-action { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; background:#002147; color:#fff; border-radius:5px; font-size:14px; font-weight:600; line-height:1.4; white-space:nowrap; }
+.qc-group-title { font:600 20px/1.3 "Noto Serif",Georgia,serif; color:#002147; margin:14px 0 2px; }
+.official-link-group { margin:0 0 24px; }
+.official-link-group h2 { font:600 21px/1.3 "Noto Serif",Georgia,serif; color:#002147; margin:0 0 10px; }
+.official-link-item { padding:10px 0; }
+.official-link-item + .official-link-item { border-top:1px solid #d9d8d6; }
+.official-link-item p { margin:4px 0 0; font-size:14px; line-height:1.6; color:#61615f; }
+@media(max-width:600px) { .home-tasks a.home-designer-feature:not(.home-task) { grid-template-columns:minmax(0,1fr); justify-items:start; gap:12px; } .home-designer-action { white-space:normal; text-align:center; } }
+
+.qc-short-answer { margin:0 0 14px; padding:10px 13px; background:#f1eee9; border-left:3px solid #15616d; border-radius:4px; color:#002147; font-size:15px; line-height:1.55; }
+.method-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:1rem 0; }
+.method-item { padding:16px; border:1px solid #d9d8d6; border-radius:8px; background:#fff; }
+.method-item dt,.method-subheading { margin:0 0 5px; color:#002147; font:600 19px/1.3 "Noto Serif",Georgia,serif; }
+.method-item dd { margin:0; }
+.method-kind { color:#002147; font-size:13px; font-weight:600; }
+.method-item p,.method-note { color:#454743; font-size:15px; line-height:1.6; }
+.method-item p { margin:6px 0 0; }
+.method-note { margin:0 0 8px; }
+.method-note:last-child { margin-bottom:0; }
+@media(max-width:700px) { .method-list { grid-template-columns:1fr; } }
+
+/* Readable labels, visible focus and flexible navigation across the toolkit. */
+.qc-filter-field label { display:block; color:#002147; font-weight:600; margin-bottom:6px; }
+.qc-filter-field input { min-height:44px; box-sizing:border-box; }
+.toolkit-main main a:not(.home-designer-feature),
+.toolkit-information main a, .toolkit-designer main a {
+  text-decoration-color:currentColor;
+}
+.toolkit-main main a:not([class]) { text-decoration:underline; text-underline-offset:3px; }
+.required-note { color:#61615F; font-size:14px; margin:0 0 16px; }
+.toolkit-navigation a:focus-visible { outline:3px solid #fff!important; outline-offset:-4px!important; }
+@media (max-width:600px) {
+  .toolkit-navigation { position:static; }
+  .toolkit-navigation-inner {
+    flex-wrap:wrap; overflow:visible; padding:2px 12px; gap:0;
+  }
+  .toolkit-navigation :is(a,button) { min-height:44px; padding:2px 9px 0; font-size:14px; }
+  .toolkit-navigation .nav-search-text { display:inline; }
+  html { scroll-padding-top:0; }
+}
+@media (forced-colors:active) {
+  :is(a,button,input,select,textarea,summary):focus-visible {
+    outline:3px solid Highlight!important; outline-offset:2px!important;
+  }
+  .toolkit-navigation [aria-current="page"], .step-link.active {
+    border-bottom:3px solid Highlight!important;
+  }
+  .home-quick-check, .home-designer-feature, .qc-item, .method-item {
+    border:1px solid CanvasText!important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto!important; }
+}
+@media (min-width:601px) and (max-width:760px) {
+  .toolkit-navigation { position:static; }
+  .toolkit-navigation-inner { flex-wrap:wrap; overflow:visible; }
+  html { scroll-padding-top:0; }
+}
